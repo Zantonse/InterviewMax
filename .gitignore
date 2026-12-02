@@ -52,3 +52,7 @@ next-env.d.ts
 # grader eval set (user stories, see scripts/grade-eval.mts)
 /eval-set/
 /sims-out
+
+# Resume match evals: results and hand-scored sets (user data)
+resume-eval-out/
+resume-eval-set/

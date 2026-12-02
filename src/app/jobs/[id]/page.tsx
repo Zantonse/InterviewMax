@@ -12,11 +12,12 @@ import { questionReadiness } from "@/lib/jobs/readiness";
 import { daysUntil, todayIn } from "@/lib/prep/plan";
 import { headers } from "next/headers";
 import { jobSteps } from "@/lib/guide/journey";
-import { getJob, getJobsPrep } from "@/lib/jobs/data";
+import { getJob, getJobsPrep, getResumeMatch } from "@/lib/jobs/data";
 import { jobFolder } from "@/lib/jobs/folder";
 import { currentItemIndex } from "@/lib/practice/content";
 import { listPracticeSessionsSafely } from "@/lib/practice/data";
 import { MAX_STORIES, changedStories, isFinishedStory } from "@/lib/resume/content";
+import { bandFor, fingerprint, knockouts } from "@/lib/match/content";
 import { builderStage, hasDraft } from "@/lib/stories/content";
 import { listStories } from "@/lib/stories/data";
 import { REQUIRED_STORY_TYPE_ID, getStoryType } from "@/lib/stories/story-types";
@@ -45,6 +46,7 @@ import { AiAnswerPanel } from "./ai-answer-panel";
 import { AskPanel } from "./ask-panel";
 import { CasePanel } from "./case-panel";
 import { ResumePanel } from "./resume-panel";
+import { MatchPanel } from "./match-panel";
 import { JobTabs } from "./job-tabs";
 import { RESTORE_TAB } from "./tabs";
 import { TailoredIntroPanel } from "./tailored-intro";
@@ -75,7 +77,7 @@ export default function JobPage({ params }: PageProps<"/jobs/[id]">) {
 
 async function JobContent({ params }: { params: PageProps<"/jobs/[id]">["params"] }) {
   const { id } = await params;
-  const [job, { overview, resume }, stories, rounds, transcripts, user, field] = await Promise.all([
+  const [job, { overview, resume }, stories, rounds, transcripts, user, field, match] = await Promise.all([
     getJob(id),
     getJobsPrep(),
     listStories(),
@@ -83,8 +85,17 @@ async function JobContent({ params }: { params: PageProps<"/jobs/[id]">["params"
     listTranscriptsForPrep(),
     getCurrentUser(),
     getUserFieldSafely(),
+    getResumeMatch(id),
   ]);
   if (!job) notFound();
+  // Resume match: stale when the posting, or the profile resume it scored, changed since.
+  const matched = match.value;
+  const matchStale = Boolean(
+    matched &&
+      (matched.basis.posting !== fingerprint(job.description.trim()) ||
+        (matched.basis.source === "profile" &&
+          matched.basis.resume !== fingerprint((resume?.text ?? "").trim()))),
+  );
   // Shared question bank: what other people were asked at this company lately.
   const askedRecently = forJob(await recentSharedQuestions(job.company), job.title);
   // This job's folder: the stories that answer its questions and its past interviews.
@@ -173,6 +184,19 @@ async function JobContent({ params }: { params: PageProps<"/jobs/[id]">["params"
         data-testid="job-panel-overview"
       >
         <div className="space-y-4 lg:col-span-2">
+          {matched && (
+            <p className="text-sm text-slate-600" data-testid="match-overview">
+              <span className="font-semibold text-slate-900">Resume match {matched.total}/100</span>
+              {", "}
+              {knockouts(matched).length > 0
+                ? `${knockouts(matched).length} minimum ${knockouts(matched).length === 1 ? "qualification" : "qualifications"} missing`
+                : bandFor(matched.total).label.toLowerCase()}
+              {matchStale ? " (resume or posting changed since)" : ""}.{" "}
+              <a href="#resume-match" className="link">
+                See it
+              </a>
+            </p>
+          )}
           <ReadinessCard
             rows={readiness.rows}
             ready={readiness.ready}
@@ -594,6 +618,19 @@ async function JobContent({ params }: { params: PageProps<"/jobs/[id]">["params"
         className="mt-6 max-w-4xl space-y-4"
         data-testid="job-panel-pitch"
       >
+        <section id="resume-match" className="scroll-mt-20 panel">
+          <h2 className="mb-2 text-sm font-semibold text-ink-800">
+            Resume match for {job.company || "this job"}
+          </h2>
+          <MatchPanel
+            jobId={job.id}
+            initial={matched}
+            ready={match.ready}
+            hasResume={Boolean(resume?.text)}
+            hasPosting={Boolean(job.description.trim())}
+            stale={matchStale}
+          />
+        </section>
         <section
           id="about-me"
           className="scroll-mt-20 panel"

@@ -19,6 +19,7 @@ export const SECTION_TAB: Record<string, JobTabId> = {
   outcome: "interviews",
   timeline: "interviews",
   "past-interviews": "interviews",
+  "resume-match": "pitch",
   "about-me": "pitch",
   "ai-answer": "pitch",
   resume: "pitch",

@@ -1,0 +1,26 @@
+Data Engineering Manager
+Fairway Group (a made-up company for testing)
+
+About the role
+Lead a team of six data engineers building the pipelines and warehouse behind our member and booking data.
+
+Responsibilities
+- Manage and grow the data engineering team
+- Own the data platform roadmap
+- Partner with analytics and finance on reliable reporting
+
+Qualifications
+- 7+ years in data engineering, including 2+ years managing engineers
+- Built and ran production ETL/ELT pipelines at scale with tools like Airflow and dbt
+- Deep SQL and experience with a cloud warehouse (Snowflake, BigQuery or Redshift)
+- Improved data reliability with testing, monitoring and SLAs
+- Hired and developed engineers
+
+Bonus
+- Experience with streaming data (Kafka or Kinesis)
+- Data modeling for analytics (dimensional models)
+- Experience in hospitality or membership businesses
+- Infrastructure as code (Terraform)
+
+Logistics
+On-site in Scottsdale, AZ.

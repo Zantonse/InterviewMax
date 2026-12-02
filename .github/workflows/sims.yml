@@ -129,6 +129,16 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.SIMS_OPENROUTER_API_KEY }}
         run: npm run sims
 
+      # Resume match fit ladder: strong, medium, weak, keyword-stuffed and two-column resumes for
+      # five postings, scored and checked (scripts/resume-eval.mts). Doesn't need the preview, and a
+      # failed check doesn't fail the run: read it in the report.
+      - name: Resume match fit ladder
+        if: steps.check.outputs.run == 'true' && steps.check.outputs.calibrate != 'true'
+        continue-on-error: true
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.SIMS_OPENROUTER_API_KEY }}
+        run: npm run eval:resume -- ladder --out sims-out/resume-ladder
+
       - uses: actions/upload-artifact@v4
         if: always() && steps.check.outputs.run == 'true'
         with:

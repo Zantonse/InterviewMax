@@ -1,0 +1,26 @@
+Data Governance Manager
+Harbor Health (a made-up company for testing)
+
+About the role
+Lead the data governance program for a regional health system: policies, data ownership and data quality across clinical and business systems.
+
+Responsibilities
+- Stand up and run the data governance council
+- Define data ownership and stewardship roles
+- Measure and improve data quality for priority domains
+
+Requirements
+- 5+ years in data governance, data management or data quality roles
+- Built or ran a data governance program, including a council and data stewards
+- Experience with a data catalog such as Collibra, Alation or Purview
+- Defined data quality rules and reported quality metrics to leadership
+- Working knowledge of HIPAA and handling protected health information
+
+Nice to have
+- CDMP or DAMA certification
+- SQL for profiling and quality checks
+- Experience with master data management
+- Change management experience bringing business teams into governance
+
+Logistics
+Hybrid, three days a week in our Portland office. Bachelor's degree required.

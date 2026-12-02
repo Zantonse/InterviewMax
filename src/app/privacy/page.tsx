@@ -9,6 +9,7 @@ import {
 import { authProvider } from "@/lib/auth0/provider";
 import { privacyContactEmail } from "@/lib/privacy/contact";
 import { aiVendors } from "@/lib/privacy/ai-steps";
+import { lightcastConfigured } from "@/lib/match/lightcast";
 
 export const metadata: Metadata = { title: "Privacy policy · InterviewMax" };
 
@@ -17,6 +18,8 @@ export const metadata: Metadata = { title: "Privacy policy · InterviewMax" };
 export default function PrivacyPage() {
   const contact = privacyContactEmail();
   const auth0 = authProvider() === "auth0";
+  // Lightcast is only used once its keys are set (Resume match).
+  const lightcast = lightcastConfigured();
   const vendors = aiVendors().join(" and ");
 
   return (
@@ -126,6 +129,13 @@ export default function PrivacyPage() {
             <strong>Vercel</strong> hosts the app. It keeps short-lived technical logs, such as
             which page was requested and error messages.
           </li>
+          {lightcast && (
+            <li>
+              <strong>Lightcast</strong> names the skills in a job posting and in your resume when
+              you use Resume match on a job, so different words for the same skill count. It gets
+              that posting and your resume text, nothing else.
+            </li>
+          )}
           <li>
             <strong>OpenRouter</strong> passes AI requests to the model companies ({vendors}). See
             the{" "}

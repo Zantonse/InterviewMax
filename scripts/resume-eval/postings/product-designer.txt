@@ -1,0 +1,26 @@
+Senior Product Designer
+Lumen Money (a made-up company for testing)
+
+About the role
+Design the core budgeting experience of a consumer finance app used by 2 million people, from research through shipped UI.
+
+What you'll do
+- Own end-to-end design for the budgeting team
+- Run user research and usability tests
+- Contribute to our design system
+
+Minimum Qualifications
+- 5+ years of product design experience on shipped consumer apps
+- A portfolio showing end-to-end work from research to shipped UI
+- Strong interaction design and prototyping skills in Figma
+- Experience running usability tests and acting on what they show
+- Partnered with product managers and engineers to ship and measure outcomes
+
+Preferred Qualifications
+- Experience in fintech or another regulated industry
+- Contributed to or maintained a design system
+- Comfortable with experimentation and A/B testing
+- Accessibility expertise (WCAG)
+
+Logistics
+Remote in the US or Canada. Visa sponsorship is not available for this role.
