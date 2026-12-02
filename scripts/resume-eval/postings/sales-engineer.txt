@@ -1,0 +1,26 @@
+Senior Sales Engineer
+Northwind Analytics (a made-up company for testing)
+
+About the role
+You will partner with account executives to win mid-market and enterprise deals for our analytics platform, running discovery, demos and technical evaluations.
+
+What you'll do
+- Run technical discovery and tailored demos with prospects
+- Lead proofs of concept and security reviews
+- Feed field insight back to Product
+
+Minimum Qualifications
+- 4+ years as a sales engineer or solutions consultant in B2B SaaS
+- Hands-on SQL and comfort with data warehouses such as Snowflake or BigQuery
+- Track record of running proofs of concept that converted to closed deals
+- Able to explain technical tradeoffs to executive buyers
+- Experience answering security questionnaires and supporting procurement reviews
+
+Preferred Qualifications
+- Experience with Python or JavaScript for demo builds
+- Background in data engineering or analytics
+- Experience selling to financial services or healthcare
+- Built demo environments or reusable sales assets used by a team
+
+Logistics
+Location: Remote within the US; travel up to 25%.

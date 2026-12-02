@@ -32,6 +32,7 @@ export const USAGE_EVENTS = [
   "job_finished",
   "ai_answer_for_job",
   "job_role_added",
+  "resume_scored",
 ] as const;
 
 export type UsageEvent = (typeof USAGE_EVENTS)[number];
@@ -57,6 +58,7 @@ export const EVENT_LABELS: Record<UsageEvent, string> = {
   about_me_tailored: "Wrote About me for a job",
   questions_to_ask_made: "Got questions to ask",
   resume_bullets_made: "Got resume bullets",
+  resume_scored: "Scored a resume against a job",
   brief_opened: "Opened a pre-interview brief",
   warm_up_opened: "Opened the warm-up",
   profile_opened: "Opened their interviewee profile",

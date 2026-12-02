@@ -77,6 +77,13 @@ export const STEP_MODELS = {
   // Resume enhancer: resume bullets from the user's finished stories for one target job, marked
   // for fit, plus a two-line summary from its About me. Figures and role names checked in code.
   resumeBullets: { provider: "openrouter", model: "deepseek/deepseek-v4.1-flash", effort: "medium" },
+  // Resume match: read a posting's key terms (and its qualifications when it has no headings for
+  // them). Terms checked against the posting in code.
+  matchPosting: { provider: "openrouter", model: "deepseek/deepseek-v4.1-flash", effort: "low" },
+  // Resume match: rate the resume against each qualification (0-3, with a quoted line) and suggest
+  // fixes. On GPT like the story grader, for steady ratings between rescores. Quotes, levels and
+  // fixes checked in code; the total is worked out in code.
+  matchScore: { provider: "openrouter", model: "openai/gpt-5.5", effort: "medium" },
   // Past interviews: read one real interview transcript for what was asked and probed, and how
   // each answer landed. Every finding is quoted from the transcript and checked in code.
   transcriptRead: { provider: "openrouter", model: "deepseek/deepseek-v4.1-flash", effort: "low" },

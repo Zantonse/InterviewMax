@@ -98,6 +98,14 @@ export const AI_STEP_USES: Record<Step, { feature: string; sends: string }> = {
     sends:
       "Your written stories and the answers behind them, your numbers, your About me, your resume and that job’s posting",
   },
+  matchPosting: {
+    feature: "Resume match: reading a job posting",
+    sends: "That job’s posting and title",
+  },
+  matchScore: {
+    feature: "Resume match: scoring your resume for a job",
+    sends: "Your resume (or the version you pasted for that job), that job’s title and its qualifications",
+  },
   transcriptRead: {
     feature: "Reviewing a past interview",
     sends: "The transcript you upload or paste",

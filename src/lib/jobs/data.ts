@@ -4,6 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import { parseQuestionsToAsk, type QuestionsToAsk } from "@/lib/ask/content";
 import { parseCurriculum, type Curriculum } from "@/lib/curriculum/content";
 import { parseResumeSet, type ResumeSet } from "@/lib/resume/content";
+import { parseResumeMatch, type ResumeMatch } from "@/lib/match/content";
 import { parseLikelyQuestions, type LikelyQuestions } from "@/lib/questions/content";
 import { isOutcome, type OutcomeId } from "./outcome";
 import { isRound, type RoundId } from "@/lib/bank/content";
@@ -375,4 +376,38 @@ export async function saveJobsPrep(patch: {
     ...("overview" in patch ? { jobs_overview: patch.overview } : {}),
   });
   if (error) throw new Error(`Couldn't save to your profile: ${error.message}`);
+}
+
+// Resume match for a job (Dec 2026). Read and written on its own, not in COLUMNS, so the job page
+// keeps working on a database where the resume_match column hasn't been added yet: ready is false
+// there and the card says it isn't switched on.
+export async function getResumeMatch(
+  id: string,
+): Promise<{ ready: boolean; value: ResumeMatch | null }> {
+  if (!UUID_RE.test(id)) return { ready: false, value: null };
+  await getCurrentUser();
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("target_jobs")
+    .select("resume_match")
+    .eq("id", id)
+    .maybeSingle();
+  if (error) {
+    console.error("Resume match: reading failed", error.message);
+    return { ready: false, value: null };
+  }
+  return { ready: true, value: parseResumeMatch(data?.resume_match) };
+}
+
+export async function saveResumeMatch(id: string, value: ResumeMatch | null): Promise<void> {
+  if (!UUID_RE.test(id)) throw new Error("Job not found.");
+  await getCurrentUser();
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("target_jobs")
+    .update({ resume_match: value })
+    .eq("id", id)
+    .select("id");
+  if (error) throw new Error(`Couldn't save your resume match: ${error.message}`);
+  if (!data?.length) throw new Error("Job not found.");
 }
