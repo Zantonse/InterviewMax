@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { orderForStage, questionsForStage, stageFor, STAGES } from "./stages";
+import { orderForStage, questionsByStage, questionsForStage, stageFor, STAGES } from "./stages";
 
 const q = (theme: string) => ({ theme, question: theme });
 
@@ -95,5 +95,33 @@ describe("stage tags from predict", () => {
   it("places an untagged default question in a tagged list by its theme", () => {
     const withAi = [...items, { theme: "ai_use", question: "AI?" }];
     expect(questionsForStage(withAi, "recruiter").map((x) => x.theme)).toContain("ai_use");
+  });
+});
+
+describe("questionsByStage", () => {
+  const t = (theme: string, stages: string[]) => ({ theme, question: `${theme}?`, stages });
+
+  it("lists each stage's tagged questions, main stage first, a question under every stage it names", () => {
+    const items = [
+      t("impact", ["hiring_manager", "recruiter"]),
+      t("conflict", ["panel"]),
+      t("about_you", ["recruiter", "hiring_manager", "panel", "final"]),
+      t("ambiguity", ["final", "hiring_manager"]),
+    ];
+    const groups = Object.fromEntries(
+      questionsByStage(items).map((g) => [g.stage, g.questions.map((x) => x.theme)]),
+    );
+    expect(groups).toEqual({
+      recruiter: ["about_you", "impact"],
+      hiring_manager: ["impact", "about_you", "ambiguity"],
+      panel: ["conflict", "about_you"],
+      final: ["ambiguity", "about_you"],
+    });
+  });
+
+  it("groups an untagged list by each stage's themes", () => {
+    const items = [q("conflict"), q("about_you"), q("prioritization")];
+    const recruiter = questionsByStage(items).find((g) => g.stage === "recruiter");
+    expect(recruiter?.questions.map((x) => x.theme)).toEqual(["about_you"]);
   });
 });

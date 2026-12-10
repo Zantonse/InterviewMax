@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { AppHeader } from "@/components/app-header";
-import { AskedRecently, QuestionList } from "@/components/question-list";
+import { AskedRecently } from "@/components/question-list";
 import { forJob } from "@/lib/bank/content";
 import { recentSharedQuestions } from "@/lib/bank/data";
 import { StepDots } from "@/components/step-strip";
@@ -52,7 +52,8 @@ import { RESTORE_TAB } from "./tabs";
 import { TailoredIntroPanel } from "./tailored-intro";
 import { InterviewTimeline } from "./timeline";
 import { buildTimeline } from "@/lib/transcripts/timeline";
-import { STAGE_GUIDES, orderForStage, stageFor } from "@/lib/stages/stages";
+import { STAGE_GUIDES, stageFor } from "@/lib/stages/stages";
+import { StageQuestions } from "./stage-questions";
 
 export const metadata: Metadata = { title: "Target job · InterviewMax" };
 
@@ -377,21 +378,19 @@ async function JobContent({ params }: { params: PageProps<"/jobs/[id]">["params"
             {job.likelyQuestions ? (
               <>
                 <p className="mb-4 text-sm text-slate-600">
-                  {stage && STAGE_GUIDES[stage.id].themes.length > 0
-                    ? `What the ${STAGE_GUIDES[stage.id].label.toLowerCase()} asks first, then the rest.`
-                    : "Most likely first."}{" "}
-                  Each one points to the story that answers it, or the one to build.
+                  What each stage of the interview is likely to ask, from the recruiter screen to
+                  the final round. Each question points to the story that answers it, or the one
+                  to build.
                 </p>
-                {stage &&
-                  STAGE_GUIDES[stage.id].themes.length > 0 &&
-                  !job.likelyQuestions.questions.some((q) => q.stages?.length) && (
-                    <p className="mb-4 text-sm text-slate-500" data-testid="predict-for-stages">
-                      Predict again to see which stage asks each question.
-                    </p>
-                  )}
-                <QuestionList
-                  questions={orderForStage(job.likelyQuestions.questions, stage?.id ?? null)}
+                {!job.likelyQuestions.questions.some((q) => q.stages?.length) && (
+                  <p className="mb-4 text-sm text-slate-500" data-testid="predict-for-stages">
+                    Grouped by topic for now. Predict again to see which stage asks each question.
+                  </p>
+                )}
+                <StageQuestions
+                  questions={job.likelyQuestions.questions}
                   stories={stories}
+                  nextStage={stage?.id ?? null}
                   aiAnswerHref="#ai-answer"
                 />
               </>

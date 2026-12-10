@@ -213,3 +213,20 @@ export function stageCount(items: Staged[], stage: RoundId): number {
   const tagged = isTagged(items);
   return items.filter((q) => inStage(q, stage, tagged)).length;
 }
+
+// The stages a job's likely questions are grouped under on the job page, in the order they usually
+// happen. "Another round" has no questions of its own, so it isn't one.
+export const QUESTION_GROUP_STAGES = ["recruiter", "hiring_manager", "panel", "final"] as const;
+
+// A job's likely questions under each stage they're asked at (Dec 8: Craig wanted every stage's
+// list, not just the next stage's). A question can sit under more than one stage ("Tell me about
+// yourself" sits under all of them). In each, questions whose main stage it is come first.
+export function questionsByStage<T extends Staged>(
+  items: T[],
+): { stage: (typeof QUESTION_GROUP_STAGES)[number]; questions: T[] }[] {
+  const tagged = isTagged(items);
+  return QUESTION_GROUP_STAGES.map((stage) => ({
+    stage,
+    questions: orderForStage(items, stage).filter((q) => inStage(q, stage, tagged)),
+  }));
+}
